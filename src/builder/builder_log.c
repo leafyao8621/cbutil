@@ -1,8 +1,8 @@
 #include <cbutil/builder/builder.h>
 
-void CBBuilder_log(CBBuilder *builder, FILE *stream) {
+CBBuilderError CBBuilder_log(CBBuilder *builder, FILE *stream) {
     if (!builder || !stream) {
-        return;
+        return CB_BUILDER_ERROR_NULLPTR;
     }
     Offset *offset_iprd_it = builder->offset_iprd.data;
     Offset *cnt_iprd_it = builder->cnt_iprd.data;
@@ -80,4 +80,5 @@ void CBBuilder_log(CBBuilder *builder, FILE *stream) {
         }
         fprintf(stream, "\n");
     }
+    return CB_BUILDER_ERROR_NONE;
 }

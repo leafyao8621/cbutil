@@ -45,6 +45,6 @@ CBBuilderError CBBuilder_initialize(
 CBBuilderError CBBuilder_finalize(CBBuilder *builder);
 CBBuilderError CBBuilder_build(CBBuilder *builder, char *dir);
 CBBuilderError CBBuilder_write(CBBuilder *builder, int fd);
-void CBBuilder_log(CBBuilder *builder, FILE *stream);
+CBBuilderError CBBuilder_log(CBBuilder *builder, FILE *stream);
 
 #endif // BUILDER_BUILDER_H
