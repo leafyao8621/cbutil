@@ -1,4 +1,4 @@
-#include "builder.h"
+#include <cbutil/builder/builder.h>
 
 #include <stdio.h>
 
@@ -132,11 +132,12 @@ CBBuilderError CBBuilder_build(CBBuilder *builder, char *dir) {
         return CB_BUILDER_ERROR_ALLOC;
     }
     Offset path_offset = 0;
-    char path[PATH_MAX];
+    char path[PATH_MAX + 1];
     for (; builder->stack_path.size;) {
         DArrayOffset_pop_back(&builder->stack_path);
         path_offset = builder->stack_path.data[builder->stack_path.size];
-        strncpy(path, builder->buf_fn.data + path_offset, sizeof(path));
+        strncpy(path, builder->buf_fn.data + path_offset, PATH_MAX);
+        path[PATH_MAX] = 0;
         size_t path_len = strlen(path);
         if (builder->verbose) {
             fprintf(

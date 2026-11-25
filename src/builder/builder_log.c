@@ -1,4 +1,4 @@
-#include "builder.h"
+#include <cbutil/builder/builder.h>
 
 void CBBuilder_log(CBBuilder *builder, FILE *stream) {
     if (!builder || !stream) {

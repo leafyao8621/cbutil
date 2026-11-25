@@ -1,4 +1,5 @@
 .vscode
-*.o
-cbutil
+/cbutil
+/build/
+/lib/
 *.img

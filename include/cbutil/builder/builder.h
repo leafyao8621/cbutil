@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-#include "../util/container.h"
+#include <cbutil/util/container.h>
 
 typedef struct CBBuilder CBBuilder;
 

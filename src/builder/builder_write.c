@@ -1,4 +1,4 @@
-#include "builder.h"
+#include <cbutil/builder/builder.h>
 
 #include <stdio.h>
 
@@ -264,15 +264,35 @@ CBBuilderError CBBuilder_write(CBBuilder *builder, int fd) {
             return CB_BUILDER_ERROR_IO;
         }
         close(fd_track);
-        lseek(fd, 8, SEEK_CUR);
+        off_t data_start_sector = data_start >> 9;
+        ret = write(fd, &data_start_sector, 8);
+        if (ret != 8) {
+            free(data);
+            return CB_BUILDER_ERROR_IO;
+        }
         ret = write(fd, &data_size, 8);
         if (ret != 8) {
             free(data);
-            close(fd_track);
             return CB_BUILDER_ERROR_IO;
         }
+        off_t cur_offset = lseek(fd, 0, SEEK_CUR);
+        lseek(fd, data_start, SEEK_SET);
+        ret = write(fd, data, data_size);
+        if (ret != (ssize_t)data_size) {
+            free(data);
+            return CB_BUILDER_ERROR_IO;
+        }
+        data_start += data_size;
+        if (data_size & 0x1ff) {
+            ret = write(fd, zero_pad, 512 - (data_size & 0x1ff));
+            if (ret != (ssize_t)(512 - (data_size & 0x1ff))) {
+                free(data);
+                return CB_BUILDER_ERROR_IO;
+            }
+            data_start += 512 - (data_size & 0x1ff);
+        }
         free(data);
-        lseek(fd, 496, SEEK_CUR);
+        lseek(fd, cur_offset + 496, SEEK_SET);
     }
     return CB_BUILDER_ERROR_NONE;
 }
