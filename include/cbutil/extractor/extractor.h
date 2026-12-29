@@ -34,5 +34,4 @@ CBExtractorError CBExtractor_extract(CBExtractor *extractor, char *path);
 CBExtractorError CBExtractor_list(
     CBExtractor *extractor, CBExtractorListMode list_mode, FILE *stream);
 
-
 #endif // EXTRACTOR_EXTRACTOR_H
