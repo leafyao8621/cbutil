@@ -1,4 +1,5 @@
 #include <cbutil/builder/builder.h>
+#include <cbutil/extractor/extractor.h>
 
 #include <stdio.h>
 
@@ -59,5 +60,159 @@ int main(void) {
         );
         return 1;
     }
+    fd = open("dump.img", O_RDONLY);
+    CBExtractor extractor;
+    CBExtractorError err_extractor =
+        CBExtractor_initialize(&extractor, true, fd);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error initializing extractor (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+        return 1;
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALL, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALBUM, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.album_start = 1;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALL, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALBUM, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.album_end = 1;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALL, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALBUM, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.album_start = -1;
+    extractor.album_end = 1;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALL, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_ALBUM, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_TRACK, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.track_start = 6;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_TRACK, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.track_end = 9;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_TRACK, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    extractor.track_start = -1;
+    err_extractor =
+        CBExtractor_list(&extractor, CB_EXTRACTOR_LIST_MODE_TRACK, stdout);
+    if (err_extractor) {
+        fprintf(
+            stderr,
+            "Error listing image (%d): %s\n",
+            err_extractor,
+            CBExtractorErrorLookup[err_extractor]
+        );
+        close(fd);
+    }
+    close(fd);
     return 0;
 }

@@ -14,6 +14,7 @@ typedef enum CBExtractorListMode {
 typedef struct CBExtractor {
     int fd;
     bool verbose;
+
     uint64_t album_start, album_end, track_start, track_end;
 } CBExtractor;
 
@@ -21,14 +22,17 @@ typedef enum CBExtractorError {
     CB_EXTRACTOR_ERROR_NONE = 0,
     CB_EXTRACTOR_ERROR_NULLPTR,
     CB_EXTRACTOR_ERROR_ALLOC,
-    CB_EXTRACTOR_ERROR_IO
+    CB_EXTRACTOR_ERROR_IO,
+    CB_EXTRACTOR_ERROR_INVALID_IMAGE
 } CBExtractorError;
+
+extern const char *CBExtractorErrorLookup[];
 
 CBExtractorError CBExtractor_initialize(
     CBExtractor *extractor, bool verbose, int fd);
 CBExtractorError CBExtractor_extract(CBExtractor *extractor, char *path);
 CBExtractorError CBExtractor_list(
-    CBExtractor *extractor, FILE *stream);
+    CBExtractor *extractor, CBExtractorListMode list_mode, FILE *stream);
 
 
 #endif // EXTRACTOR_EXTRACTOR_H
