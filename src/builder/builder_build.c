@@ -337,7 +337,6 @@ CBBuilderError CBBuilder_build(CBBuilder *builder, char *dir) {
             }
             uint8_t *meta_data = 0;
             uint64_t meta_data_size = 0;
-            lseek(fd, 0, SEEK_SET);
             RIFFReader reader;
             char chunk_id_iprd[] = "+RIFF.-WAVE.+LIST.-INFO.+IPRD";
             RIFFReaderError riff_err =
@@ -431,7 +430,6 @@ CBBuilderError CBBuilder_build(CBBuilder *builder, char *dir) {
             }
 
             free(meta_data);
-            lseek(fd, 0, SEEK_SET);
             char chunk_id_inam[] = "+RIFF.-WAVE.+LIST.-INFO.+INAM";
             riff_err =
                 riff_reader_init(
@@ -518,7 +516,6 @@ CBBuilderError CBBuilder_build(CBBuilder *builder, char *dir) {
                 }
             }
             free(meta_data);
-            lseek(fd, 0, SEEK_SET);
             char chunk_id_itrk[] = "+RIFF.-WAVE.+LIST.-INFO.+ITRK";
             riff_err =
                 riff_reader_init(
